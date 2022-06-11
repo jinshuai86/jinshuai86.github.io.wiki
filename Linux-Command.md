@@ -27,6 +27,7 @@
 - \-i 忽略大小写
 - \-c(count) 打印包含的关键字的数量
 - \-n 显示关键字所在的行号
+- \-r 递归查找关键字（注意目录大小，别把机器打挂）
 
 ## sort
 对文件中的内容进行排序，排序在内存中进行，不会修改源文件。 比如 `sort /home/test` 默认是按字典序排序(-d)
@@ -274,6 +275,7 @@
 - kill 杀死进程。 一般加\-9杀死某进程相关进程
 - alias 为命令创建别名。 比如 `alias ll='ls -l'` **(注意: 等于号左右不能有空格)**
 - file 查看文件类型
+- `!w sudo tee %` 解决vim 以非root用户编辑root权限文件后，无法保存问题， tee会将缓冲区的内容以 stdin 的形式写入到 vim 中 % 寄存器所保存的文件路径中
 
 # 参考
 - [https://www.geeksforgeeks.org/linux-commands/](https://www.geeksforgeeks.org/linux-commands/)
