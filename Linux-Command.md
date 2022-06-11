@@ -257,8 +257,8 @@
 
 - \-rf 或者 --append: 往包中追加文件
 
-### 常用
-- 将多个文件打包
+将多个文件打包
+`tar zcvf test.tar.gz 1.txt 2.txt 3.txt`
 
 
 ## TODO
