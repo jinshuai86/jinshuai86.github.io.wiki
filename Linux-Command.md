@@ -1,3 +1,21 @@
+# 排查问题
+统计中断   
+mpstat -I SUM -P ALL 1 3 
+
+排序进程内存占用  
+echo "PID    RSS"; ps aux | sort -k6rn | head -10 | awk '{print $2,$6}'
+
+跟踪系统调用，展示多线程  
+strace -f -T -p <PID>
+
+打印 JVM 内存快照  
+jmap -dump:format=b,file=heap.hprof <JAVA_PID>
+
+导出内存数据  
+dump memory <file path> <startAddress> <endAddress>
+
+
+
 # 文件处理
 
 涉及到查找文件、将文件内容加载到内存中进行操作。
