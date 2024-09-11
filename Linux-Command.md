@@ -2,6 +2,9 @@
 统计中断   
 mpstat -I SUM -P ALL 1 3 
 
+查看网卡丢包情况
+ethtool -S xgbe0 |grep -E "drop|discard" |grep -E "rx_discards_phy|tx_discards_phy"|tr -d ' '
+
 排序进程内存占用  
 echo "PID    RSS"; ps aux | sort -k6rn | head -10 | awk '{print $2,$6}'
 
