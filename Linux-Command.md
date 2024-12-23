@@ -18,6 +18,8 @@ jmap -dump:format=b,file=heap.hprof <JAVA_PID>
 dump memory <file path> <startAddress> <endAddress>
 
 
+# 查看占用内存前 50 的进程
+ps aux --sort=-rss | head -n 50 | awk '{printf "%s\t%s\t%.2f\t%s\n", $2, $1, $6/1024, $11}'
 
 # 文件处理
 
