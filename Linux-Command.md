@@ -8,6 +8,8 @@ ethtool -S xgbe0 |grep -E "drop|discard" |grep -E "rx_discards_phy|tx_discards_p
 排序进程内存占用  
 echo "PID    RSS"; ps aux | sort -k6rn | head -10 | awk '{print $2,$6}'
 
+ps aux --sort=-rss | head -n 50 | awk '{printf "%s\t%s\t%.2f\t%s\n", $2, $1, $6/1024, $11}'
+
 跟踪系统调用，展示多线程  
 strace -f -T -p <PID>
 
@@ -17,9 +19,6 @@ jmap -dump:format=b,file=heap.hprof <JAVA_PID>
 导出内存数据  
 dump memory <file path> <startAddress> <endAddress>
 
-
-# 查看占用内存前 50 的进程
-ps aux --sort=-rss | head -n 50 | awk '{printf "%s\t%s\t%.2f\t%s\n", $2, $1, $6/1024, $11}'
 
 # 文件处理
 
