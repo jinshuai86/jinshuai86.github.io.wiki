@@ -6,7 +6,7 @@ mpstat -I SUM -P ALL 1 3
 ethtool -S xgbe0 |grep -E "drop|discard" |grep -E "rx_discards_phy|tx_discards_phy"|tr -d ' '
 
 排序进程内存占用  
-echo "PID    RSS"; ps aux | sort -k6rn | head -10 | awk '{print $2,$6}'
+echo "PID    RSS(KB)"; ps aux | sort -k6rn | head -20 | awk '{print $2,$6}'
 
 ps aux --sort=-rss | head -n 50 | awk '{printf "%s\t%s\t%.2f\t%s\n", $2, $1, $6/1024, $11}'
 
@@ -16,9 +16,15 @@ strace -f -T -p <PID>
 打印 JVM 内存快照  
 jmap -dump:format=b,file=heap.hprof <JAVA_PID>
 
+进程内存快照
+pmap -x pid
+
+gdb attach 后的常用命令
+info proc mappings
 导出内存数据  
 dump memory <file path> <startAddress> <endAddress>
-
+eg. 
+dump memory /home/dump_memory  0x0000 0x1111
 
 # 文件处理
 
